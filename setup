@@ -284,7 +284,7 @@ NODE_TOKEN=$(cat /var/lib/rancher/rke2/server/node-token) || exit 1
 printf '%s ; %s ; %s ; %s\n' \
     '[ $(whoami) != root ] && echo "Failure, must be root" && exit 1' \
     "export RKE2_TYPE=server RKE2_SERVER=https://$SERVER_IP:9345 RKE2_TOKEN=$NODE_TOKEN" \
-    "export RKE2_CNI=\${RKE2_CNI:-$CNI}" \
+    "export RKE2_CNI=$CNI" \
     'curl -s https://get.fairport.io | bash - || exit 1 ; history -d $HISTCMD || true'
 EOF
         [ $? -ne 0 ] && crit "Failed to create /usr/local/bin/fp-add-server"
