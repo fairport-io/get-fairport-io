@@ -418,7 +418,8 @@ stop () {
      run_cmd 'rm -rf /opt/cni/bin/ || true'
      run_cmd 'rm -rf /etc/cni/net.d/ || true'
      run_cmd 'rm -rf /sys/fs/bpf/tc/globals/* || true'
-     run_cmd 'rm -rf /usr/local/bin/fpk'
+     run_cmd 'rm -rf /usr/local/bin/fpk || true'
+     run_cmd 'rm -f /usr/local/bin/fp-add-server /usr/local/bin/fp-add-agent || true'
      exit 0
  }
 
