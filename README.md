@@ -189,6 +189,7 @@ The installer supports all of the RKE2 environment variable configs (https://doc
 | `RKE2_TOKEN`               | The node token used to join the cluster. **Required** if `RKE2_TYPE` is `agent`. |
 | `RKE2_VERSION`             | The specific RKE2 release version to install (e.g., `v1.36.1+rke2r2`). |
 | `RKE2_CNI`                 | CNI selection for new clusters. Defaults to `multus,cilium`. Set `cilium` for Cilium alone. |
+| `RKE2_CILIUM_DEVICES`      | Comma-separated interfaces Cilium may use on a new cluster (e.g., `bond0`). Names must match on every node. Defaults to auto-detection. Set it when nodes have an interface the cluster must stay off, such as an internet uplink. |
 | `RKE2_CLUSTER_CIDR`        | The CIDR block(s) to use for pod IPs. Automatically detects IPv4/IPv6 defaults. |
 | `RKE2_SERVICE_CIDR`        | The CIDR block(s) to use for service IPs. Automatically detects IPv4/IPv6 defaults. |
 | `FAIRPORT_CHART_VERSION`   | The version of the Fairport Helm chart to install. |
