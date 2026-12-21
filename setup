@@ -303,6 +303,15 @@ EOF
     fi
     export PATH=$PATH:/usr/local/bin
 
+    write_server_manifests
+
+    info "Waiting for k8s to be ready"
+    wait_for_k8s_ready 180
+}
+
+write_server_manifests () {
+    [ "$RKE2_TYPE" = "server" ] || return 0
+
     local CILIUM_CONFIG=/var/lib/rancher/rke2/server/manifests/rke2-cilium-config.yaml
     if [ ! -e "$CILIUM_CONFIG" ] && [ ! -L "$CILIUM_CONFIG" ]; then
         info "Write cilium config"
@@ -348,9 +357,6 @@ spec:
     nodeSelector:
       node-role.kubernetes.io/control-plane: "true"
 EOF
-
-    info "Waiting for k8s to be ready"
-    wait_for_k8s_ready 180
 }
 
 install_fp_helm_chart () {
