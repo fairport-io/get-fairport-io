@@ -18,4 +18,4 @@ test ! -e manifests
 mkdir manifests
 RKE2_TYPE=server write_server_manifests
 grep -q 'devices: "frontend"' manifests/rke2-cilium-config.yaml
-test -s manifests/rke2-coredns-config.yaml
+grep -Fxq '        - --nodelabels=node-role.kubernetes.io/control-plane=true' manifests/rke2-coredns-config.yaml
