@@ -178,7 +178,7 @@ check_application_install_status () {
 wait_for_k8s_ready () {
     local MAX_RETRIES=$1
     while ! k8s_is_healthy; do
-        [ $MAX_RETRIES -le 0 ] && crit "Containers in kube-system didn't start, refer to documentation: TODO"
+        [ $MAX_RETRIES -le 0 ] && crit "Kubernetes readiness timed out. Check fpk get nodes and fpk -n kube-system get pods"
         (( $MAX_RETRIES % 5 == 0 )) && info "Wait for all containers in kube-system to start ($MAX_RETRIES retries left)"
         MAX_RETRIES=$(($MAX_RETRIES - 1))
         sleep 1
@@ -340,7 +340,7 @@ EOF
     fi
 
     info "Update coredns config"
-    cat << EOF > /var/lib/rancher/rke2/server/manifests/rke2-coredns-config.yaml
+    cat << EOF > /var/lib/rancher/rke2/server/manifests/rke2-coredns-config.yaml || crit "Failed to write CoreDNS config"
 ---
 apiVersion: helm.cattle.io/v1
 kind: HelmChartConfig
@@ -350,6 +350,8 @@ metadata:
 spec:
   valuesContent: |-
     autoscaler:
+      customFlags:
+        - --nodelabels=node-role.kubernetes.io/control-plane=true
       coresPerReplica: 0
       nodesPerReplica: 1
       min: 1
